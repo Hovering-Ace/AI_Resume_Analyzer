@@ -17,15 +17,25 @@ const ScoreGauge = ({ score = 75 }: { score: number }) => {
             <div className="relative w-40 h-20">
                 <svg viewBox="0 0 100 50" className="w-full h-full">
                     <defs>
-                        <linearGradient
-                            id="gaugeGradient"
-                            x1="0%"
-                            y1="0%"
-                            x2="100%"
-                            y2="0%"
-                        >
-                            <stop offset="0%" stopColor="#a78bfa" />
-                            <stop offset="100%" stopColor="#fca5a5" />
+                        <linearGradient id="gaugeGradient" x1="0%" y1="0%" x2="100%" y2="0%">
+                            {score < 40 && (
+                                <>
+                                    <stop offset="0%" stopColor="#f87171" /> {/* red-400 */}
+                                    <stop offset="100%" stopColor="#dc2626" /> {/* red-600 */}
+                                </>
+                            )}
+                            {score >= 40 && score < 70 && (
+                                <>
+                                    <stop offset="0%" stopColor="#facc15" /> {/* yellow-400 */}
+                                    <stop offset="100%" stopColor="#f97316" /> {/* orange-500 */}
+                                </>
+                            )}
+                            {score >= 70 && (
+                                <>
+                                    <stop offset="0%" stopColor="#34d399" /> {/* green-400 */}
+                                    <stop offset="100%" stopColor="#059669" /> {/* green-600 */}
+                                </>
+                            )}
                         </linearGradient>
                     </defs>
 

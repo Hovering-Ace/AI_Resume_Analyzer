@@ -22,6 +22,10 @@ html,
 body {
   @apply bg-white;
 }
+body{
+  margin:0;
+  padding:0;
+}
 
 main {
   @apply min-h-screen pt-10;
@@ -51,7 +55,7 @@ form {
 
 @layer components {
   .text-gradient {
-    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#AB8C95] via-[#000000] to-[#8E97C5];
+    @apply bg-clip-text text-transparent bg-gradient-to-r from-[#AB8C95] via-[#000000] to-[#8e97c5];
   }
   .gradient-border {
     @apply bg-gradient-to-b from-light-blue-100 to-light-blue-200 p-4 rounded-2xl;
@@ -60,7 +64,7 @@ form {
     @apply primary-gradient text-white rounded-full px-4 py-2 cursor-pointer w-full;
   }
   .resume-nav {
-    @apply flex flex-row justify-between items-center p-4 border-b border-gray-200;
+    @apply flex flex-row justify-between items-center p-4 border-b bg-gradient-to-br from-blue-200 via-red-200 to-purple-300  border-gray-200;
   }
   .resume-summary {
     @apply flex flex-row items-center justify-center p-4 gap-4;
@@ -85,7 +89,7 @@ form {
   }
 
   .resume-card {
-    @apply flex flex-col gap-8 h-[560px] w-full lg:w-[450px] xl:w-[490px] bg-white rounded-2xl p-4;
+    @apply flex flex-col gap-8 h-[560px] w-full lg:w-[450px] xl:w-[490px] bg-gradient-to-r from-[#ffcdda] to-[#9aa9f7] rounded-2xl p-4;
   }
 
   .resume-card-header {
@@ -93,11 +97,11 @@ form {
   }
 
   .feedback-section {
-    @apply flex flex-col gap-8 w-1/2 px-8 max-lg:w-full py-6;
+    @apply flex flex-col gap-8 w-1/2 px-8 max-lg:w-full py-6 bg-gradient-to-br from-blue-200 via-red-200 to-purple-200;
   }
 
   .navbar {
-    @apply flex flex-row justify-between items-center bg-white rounded-full p-4 w-full px-10 max-w-[1200px] mx-auto;
+    @apply flex flex-row justify-between items-center bg-white rounded-full p-2 w-full px-2 max-w-[1200px] mx-auto;
   }
 
   .score-badge {

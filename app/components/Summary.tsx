@@ -8,7 +8,7 @@ const Category = ({ title, score }: { title: string, score: number }) => {
 
     return (
         <div className="resume-summary">
-            <div className="category">
+            <div className="category border">
                 <div className="flex flex-row gap-2 items-center justify-center">
                     <p className="text-2xl">{title}</p>
                     <ScoreBadge score={score} />
@@ -22,8 +22,13 @@ const Category = ({ title, score }: { title: string, score: number }) => {
 }
 
 const Summary = ({ feedback }: { feedback: Feedback }) => {
+    const gradientClass = feedback?.ATS?.score > 69
+    ? 'from-green-100'
+    : feedback?.ATS?.score  > 49
+      ? 'from-yellow-100'
+      : 'from-red-100';
     return (
-        <div className="bg-white rounded-2xl shadow-md w-full">
+        <div className={`bg-gradient-to-b ${gradientClass} rounded-2xl shadow-md w-full`}>
             <div className="flex flex-row items-center p-4 gap-8">
                 <ScoreGauge score={feedback.overallScore} />
 
